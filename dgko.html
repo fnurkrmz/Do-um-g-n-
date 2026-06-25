@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday 🎉</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:#0d1117;
+    color:#58ff8a;
+    font-family:Consolas, Monaco, monospace;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    overflow:hidden;
+}
+
+#terminal{
+    width:90%;
+    max-width:850px;
+    background:#161b22;
+    border-radius:12px;
+    padding:25px;
+    box-shadow:0 0 30px rgba(0,255,120,.15);
+    white-space:pre-wrap;
+    font-size:18px;
+    line-height:1.7;
+}
+
+canvas{
+    position:fixed;
+    left:0;
+    top:0;
+    pointer-events:none;
+}
+</style>
+
+</head>
+<body>
+
+<div id="terminal"></div>
+<canvas id="confetti"></canvas>
+
+<script>
+
+const lines = [
+"$ npm run birthday",
+"",
+"Loading birthday module...",
+"████████████████ 100%",
+"",
+"✔ Developer detected",
+"",
+"🎉 İyi ki doğdun!",
+"👨‍💻 Kod Mimarımız",
+"",
+"Yeni yaşın;",
+"✔ Mutluluk",
+"✔ Sağlık",
+"✔ Başarı",
+"",
+"Build completed successfully.",
+"0 Errors",
+"0 Warnings",
+"",
+"🚀 Nice mutlu yıllara!",
+"",
+"────────────────────────────",
+"❤️ Sevgilerimizle,",
+"Web Ekibi"
+];
+
+const terminal = document.getElementById("terminal");
+
+let line = 0;
+let character = 0;
+
+function type(){
+
+    if(line >= lines.length){
+        startConfetti();
+        return;
+    }
+
+    if(character < lines[line].length){
+
+        terminal.innerHTML += lines[line].charAt(character);
+        character++;
+
+        setTimeout(type,35);
+
+    }else{
+
+        terminal.innerHTML += "\n";
+        line++;
+        character = 0;
+
+        setTimeout(type,220);
+
+    }
+
+}
+
+type();
+
+/////////////////////////////////////////////////////
+// KONFETİ
+/////////////////////////////////////////////////////
+
+const canvas = document.getElementById("confetti");
+const ctx = canvas.getContext("2d");
+
+function resize(){
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+}
+
+resize();
+
+window.addEventListener("resize",resize);
+
+const pieces=[];
+
+for(let i=0;i<220;i++){
+
+    pieces.push({
+        x:Math.random()*canvas.width,
+        y:Math.random()*-canvas.height,
+        r:Math.random()*7+3,
+        d:Math.random()*360,
+        speed:Math.random()*3+2
+    });
+
+}
+
+function startConfetti(){
+
+    function draw(){
+
+        ctx.clearRect(0,0,canvas.width,canvas.height);
+
+        pieces.forEach(p=>{
+
+            ctx.beginPath();
+
+            ctx.fillStyle=`hsl(${Math.random()*360},100%,60%)`;
+
+            ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+
+            ctx.fill();
+
+            p.y+=p.speed;
+
+            p.x+=Math.sin(p.d);
+
+            if(p.y>canvas.height){
+
+                p.y=-20;
+                p.x=Math.random()*canvas.width;
+
+            }
+
+        });
+
+        requestAnimationFrame(draw);
+
+    }
+
+    draw();
+
+}
+
+</script>
+
+</body>
+</html>
